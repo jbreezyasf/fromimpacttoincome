@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Junk Mail — Issue #032 — Nov 8–14, 2026 | AI Junkies Inner Circle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── SIGNAL & NOISE TOKENS ── */
+    :root {
+      --cream:        #FAF7F2;
+      --ink:          #1E1B18;
+      --ink-card:     #26231F;
+      --ink-card-2:   #2E2B26;
+      --orange:       #C4622D;
+      --orange-light: #D4824D;
+      --green:        #1C3A2E;
+      --green-light:  #2A5240;
+      --text-body:    #C2BDB7;
+      --text-muted:   #8A857E;
+      --text-dim:     #5E5A54;
+      --border:       rgba(255,255,255,0.08);
+      --border-hover: rgba(196,98,45,0.4);
+    }
+
+    body {
+      background: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-body);
+      font-size: 15px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(30,27,24,0.95);
+      backdrop-filter: blur(12px);
+    }
+    .site-header a { text-decoration: none; }
+    .header-brand-name {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--cream);
+      display: block;
+      line-height: 1.2;
+    }
+    .header-brand-sub {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 11px;
+      color: var(--orange);
+      display: block;
+      line-height: 1.2;
+    }
+    .header-lock {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .lock-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--text-dim);
+      flex-shrink: 0;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 64px 32px 48px;
+    }
+    .tag-pill {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: var(--orange);
+      color: var(--cream);
+      padding: 4px 10px;
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+    .issue-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+    .hero-title {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      color: var(--cream);
+      letter-spacing: -0.02em;
+      line-height: 1.0;
+      margin-bottom: 16px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--orange);
+    }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .hero-issue-num {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 3.5rem;
+      color: rgba(255,255,255,0.08);
+      line-height: 1;
+    }
+    .hero-divider-v {
+      width: 1px;
+      height: 48px;
+      background: var(--border);
+    }
+    .hero-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .lede {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+    .lede strong { color: var(--cream); font-weight: 600; }
+
+    /* ── SECTION RULE ── */
+    .section-rule {
+      height: 1px;
+      background: var(--border);
+      margin: 0 32px;
+    }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      padding: 32px 32px 0;
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 2px;
+    }
+
+    /* ── STORY CONTENT ── */
+    .content {
+      padding: 14px 32px 32px;
+    }
+    .content h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      color: var(--cream);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .content h3 {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--cream);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .content .deck {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+    .content p {
+      color: var(--text-body);
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+    .content p:last-child { margin-bottom: 0; }
+    .content ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+    .content ul li {
+      margin-bottom: 8px;
+      color: var(--text-body);
+    }
+    .content ul li strong { color: var(--cream); }
+    .content a { color: var(--orange-light); text-decoration: underline; text-underline-offset: 3px; }
+    .content pre {
+      background: #141210;
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 16px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      line-height: 1.7;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      border-radius: 3px;
+      color: #C2BDB7;
+    }
+
+    /* ── BIZ CALLOUT ── */
+    .biz-callout {
+      margin: 0 32px 28px;
+      border-left: 3px solid var(--orange);
+      background: rgba(196,98,45,0.08);
+      padding: 16px 20px;
+      border-radius: 0 3px 3px 0;
+    }
+    .biz-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--orange);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .biz-callout p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-body);
+    }
+
+    /* ── HOT TOPIC ── */
+    .hot-topic {
+      margin: 0 32px 32px;
+      background: var(--ink-card);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 24px;
+    }
+    .hot-topic-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+    .hot-topic h3 {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--cream);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .hot-topic p {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-body);
+      margin-bottom: 12px;
+    }
+    .voices {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .voice-item {
+      background: rgba(255,255,255,0.04);
+      border-left: 2px solid var(--orange);
+      padding: 10px 14px;
+      border-radius: 0 2px 2px 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-body);
+      font-style: italic;
+    }
+    .voice-name {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 5px;
+      font-style: normal;
+    }
+    /* A member's name links to the exact message the quote came from. */
+    .voice-name a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px dotted var(--orange);
+    }
+    .voice-name a:hover { border-bottom-style: solid; }
+    /* "Read the thread" backlink at the end of each story section. */
+    .thread-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 18px;
+    }
+    .thread-link a {
+      color: var(--orange);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 122, 0, 0.35);
+      padding-bottom: 2px;
+    }
+    .thread-link a:hover { border-bottom-color: var(--orange); }
+
+    /* ── QUICK HITS GRID ── */
+    .tips-grid {
+      padding: 14px 32px 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .tip-card {
+      background: var(--ink-card);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 18px;
+      transition: border-color 0.2s;
+    }
+    .tip-card:hover { border-color: var(--border-hover); }
+    .tip-number {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 2.2rem;
+      color: rgba(255,255,255,0.07);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .tip-card strong {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .tip-card p {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    /* ── MEMBER SPOTLIGHT ── */
+    .member-grid {
+      padding: 14px 32px 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .member-card {
+      background: var(--ink-card);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .member-card:hover { border-color: var(--border-hover); }
+    .member-card-accent {
+      height: 3px;
+      background: var(--green);
+    }
+    .member-card-accent.orange { background: var(--orange); }
+    .member-card-body { padding: 14px; }
+    .member-name {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--cream);
+      margin-bottom: 2px;
+      line-height: 1.2;
+    }
+    .member-handle {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+    .member-card-body p {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+    .member-card-body em { color: var(--text-body); font-style: italic; }
+
+    /* ── WINS ── */
+    .wins-list {
+      padding: 14px 32px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .win-item {
+      background: var(--ink-card);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: start;
+      transition: border-color 0.2s;
+    }
+    .win-item:hover { border-color: var(--border-hover); }
+    .win-emoji {
+      font-size: 18px;
+      line-height: 1;
+      margin-top: 2px;
+    }
+    .win-tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 8.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 2px;
+      margin-bottom: 5px;
+      border: 1px solid currentColor;
+    }
+    .win-tag.client   { color: var(--orange-light); }
+    .win-tag.build    { color: var(--green-light); }
+    .win-tag.speaking { color: #6BAE8C; }
+    .win-tag.other    { color: var(--text-dim); }
+    .win-title {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--cream);
+      margin-bottom: 3px;
+      display: block;
+    }
+    .win-item p {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+    .win-item a { color: var(--orange-light); text-decoration: underline; text-underline-offset: 2px; }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      padding: 32px 32px 40px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-brand {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--cream);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .footer-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      line-height: 1.8;
+    }
+    .footer-right {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      text-align: right;
+      line-height: 1.9;
+    }
+
+    @media (max-width: 520px) {
+      .tips-grid    { grid-template-columns: 1fr; }
+      .member-grid  { grid-template-columns: 1fr 1fr; }
+      .site-footer  { flex-direction: column; }
+      .footer-right { text-align: left; }
+      .hero, .content, .section-label, .biz-callout,
+      .hot-topic, .tips-grid, .member-grid, .wins-list,
+      .section-rule, .site-footer { padding-left: 20px; padding-right: 20px; }
+      .section-rule { margin: 0 20px; }
+      .hot-topic, .biz-callout { margin-left: 20px; margin-right: 20px; }
+      .site-header { padding: 16px 20px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="/">
+      <span class="header-brand-name">From Impact to Income</span>
+      <span class="header-brand-sub">AI Junkies Inner Circle</span>
+    </a>
+    <div class="header-lock">
+      <div class="lock-dot"></div>
+      Members Only
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="tag-pill">AI Junkies Newsletter</span>
+    <div class="hero-meta">
+      <div class="hero-issue-num">032</div>
+      <div class="hero-divider-v"></div>
+      <div>
+        <div class="hero-date">Nov 8–14, 2026</div>
+      </div>
+    </div>
+    <h1 class="hero-title">Junk <em>Mail</em></h1>
+    <p class="lede">
+      <strong>Hey Junkies 👋</strong> — HotRod P went from top 10 to number one this week, and the group lost its mind — rightfully so.
+    </p>
+    <p class="lede" style="margin-top:12px;">This was a week of real movement. People shipped, people won, people got honest about their pricing mistakes, and Big Steele dropped a new tool on us mid-week that the group immediately started stress-testing. Black Friday is two weeks out and the ones paying attention are already in position.</p>
+    <p class="lede" style="margin-top:12px;">No fluff. Just the real stuff. Let's get into it. 🔥</p>
+  </section>
+
+
+  <!-- ══════════════════════════════ -->
+  <!-- ① MAIN STORY                  -->
+  <!-- ══════════════════════════════ -->
+  <div class="section-rule"></div>
+  <div class="section-label">① Main Story</div>
+  <div class="content">
+    <h2>LaSean Just Handed You Months of Trial and Error in One Hour</h2>
+    <p class="deck">The app store process is one of the most confusing walls new builders hit — LaSean condensed his entire journey into a live session Tuesday night, and Coach noticed who wasn&#x27;t there.</p>
+    <p>Getting your app onto the App Store or Google Play is not just a technical step — it is a gauntlet of rejections, policy rules, developer account headaches, and submission gotchas that most people learn the hard way. LaSean Pickens has already walked that road, and Tuesday night he ran a live session through the AJU portal specifically to show people how it&#x27;s done without the guesswork.</p>
+    <p>Derrick Harper Sr. himself popped into the chat mid-session and called it out directly: &#x27;Baby Coach in here teaching how to get your app on the app store and yall not on the call.&#x27; Big Steele backed it up: &#x27;Correct this is months of trial and error digested into 1 hour.&#x27; That&#x27;s not marketing language — that&#x27;s what the session literally was. The people who showed up walked away with a compressed education. The people who didn&#x27;t are going to hit those same walls the hard way.</p>
+    <p>The common mistake here is treating app store submission like it&#x27;s just the last step. It is not. It is its own project. Accounts need to be set up correctly, metadata has to be right, screenshots have to meet spec, and policy compliance is not optional. Most builders don&#x27;t find this out until they get rejected and have to start the clock over. If you missed Tuesday&#x27;s session, that recording lives in the portal and you need to treat it like required reading.</p>
+    <ul>
+      <li><strong>It&#x27;s not a step, it&#x27;s a process:</strong> App store submission has its own timeline, requirements, and failure modes. Build time for it into your launch plan, not after.</li>
+      <li><strong>LaSean already paid the tuition:</strong> Months of real trial and error went into that one-hour session. Use it. The replay is in the portal.</li>
+      <li><strong>Coach is watching the room:</strong> When Derrick Harper Sr. calls out who&#x27;s not on a call, that&#x27;s a signal. The sessions happening inside this group are not filler — they are the product.</li>
+    </ul>
+    <p class="thread-link"><a href="https://t.me/c/3120599051/24036" target="_blank" rel="noopener">Read the thread →</a></p>
+  </div>
+  <!-- BIZ CALLOUT — periodic, not every issue. Delete block to skip. -->
+  <div class="biz-callout">
+    <div class="biz-label">💼 How does this apply to your business?</div>
+    <p>If you are building a client-facing mobile app — think home care scheduling, booking tools, local service apps — you will eventually need to submit to the App Store. The difference between someone who ships in Q1 and someone who is still stuck in Q3 is usually whether they understood the submission process before they started, not after. This session is the shortcut.</p>
+  </div>
+
+
+  <!-- ══════════════════════════════ -->
+  <!-- ② SECOND STORY                -->
+  <!-- ══════════════════════════════ -->
+  <div class="section-rule"></div>
+  <div class="section-label">② Also This Week</div>
+  <div class="content">
+    <h3>Big Steele Dropped Sendablip and the Group Had Notes</h3>
+    <p>Big Steele quietly dropped a link to sendablip.com on Sunday and asked for feedback. What followed was a full product review session from the group. The concept: a tool that lets you record, format, and send video messages — faster than Loom, cleaner than a testimonial app, with built-in tracking for who watched and the ability to leave comments. Juanita called it right away: &#x27;It takes the place of those testimonial apps plus something like Loom. But even better.&#x27;</p>
+    <p>Omeika Westry asked the smart product questions — can you re-record before sending, can it embed into your own site? Big Steele confirmed the plugin feature exists. Nathan pointed out the practical appeal: tracking who watched and collecting comments makes it useful for client reviews, training delivery, and async feedback loops. HotRod P flagged a mobile UI issue. This is what good product feedback looks like — specific, use-case driven, and honest.</p>
+    <p>Juanita floated one of the best secondary use cases in the whole thread: &#x27;What a dope way for people to send bug reports and tech issues.&#x27; Big Steele&#x27;s response: &#x27;Get out my head.&#x27; That&#x27;s the tell. When your users are thinking about use cases the builder already had in mind, you have product-market fit conversations worth having.</p>
+    <p class="thread-link"><a href="https://t.me/c/3120599051/24924" target="_blank" rel="noopener">Read the thread →</a></p>
+  </div>
+
+
+  <!-- ══════════════════════════════ -->
+  <!-- ③ THIRD STORY                 -->
+  <!-- ══════════════════════════════ -->
+  <div class="section-rule"></div>
+  <div class="section-label">③ Worth Knowing</div>
+  <div class="content">
+    <h3>Anthropic Joined the Free Finance Feature Race — Here Is What That Means for You</h3>
+    <p>Juanita flagged early Sunday morning that Anthropic launched personal finance features inside Claude, following OpenAI&#x27;s similar move. Her read on it was sharp: &#x27;Notice exactly the model they are operating — give it away for free. Just like coach spoke about.&#x27; The platforms are pulling more functionality into their free tiers. That is not a threat to builders — it is a forcing function. The window to get your software in front of people is not closing, but the urgency to move is real.</p>
+    <p>The practical angle Juanita laid out is worth repeating: figure out how to move faster and get your software into people&#x27;s hands. The AI Playbook that Coach and the Steeles put together exists for exactly this moment. Free features from the big platforms raise the floor — they do not replace the specific, niche, relationship-driven software that this group is building. Know the difference and keep shipping.</p>
+    <p class="thread-link"><a href="https://t.me/c/3120599051/23918" target="_blank" rel="noopener">Read the thread →</a></p>
+  </div>
+
+
+  <!-- ══════════════════════════════ -->
+  <!-- ④ HOT TOPIC                   -->
+  <!-- ══════════════════════════════ -->
+  <div class="section-rule"></div>
+  <div class="section-label">④ Hot Topic</div>
+  <div class="hot-topic">
+    <div class="hot-topic-eyebrow">🔥 From the Group Chat</div>
+    <h3>Tab Got Three Strikes — and the Group Started Routing Around It</h3>
+    <p>Tab announced a major platform overhaul Wednesday night, went down Thursday, and by Friday Anthony had officially hit his limit. The question that surfaced: what do you do when your primary AI tool goes dark mid-sprint?</p>
+    <p>This is a dependency problem every builder will face. The group&#x27;s real-time response — pivot to Claude, use ChatGPT, keep moving — is the right instinct. Big Steele has been saying for months that local builds matter for exactly this reason. Anthony&#x27;s local studio being Zoom-independent suddenly looked very smart. The lesson is not &#x27;don&#x27;t use Tab.&#x27; It&#x27;s &#x27;never let one tool be your single point of failure.&#x27;</p>
+    <div class="voices">
+      <div class="voice-item">
+        <div class="voice-name"><a href="https://t.me/c/3120599051/24286" target="_blank" rel="noopener">Anthony</a></div>
+        "Well, well, well, Tab has received that elusive third strike from me. I noticed many of you have not been putting out videos since Tab put the brakes on."
+      </div>
+      <div class="voice-item">
+        <div class="voice-name"><a href="https://t.me/c/3120599051/24289" target="_blank" rel="noopener">Kre I&#x27;mwhoIsayIam</a></div>
+        "Yes I think Tab is outta there."
+      </div>
+      <div class="voice-item">
+        <div class="voice-name"><a href="https://t.me/c/3120599051/24218" target="_blank" rel="noopener">Kre I&#x27;mwhoIsayIam</a></div>
+        "Absolutely don&#x27;t let one tool stop you from what needs to be done."
+      </div>
+    </div>
+    <p class="thread-link"><a href="https://t.me/c/3120599051/24196" target="_blank" rel="noopener">Read the thread →</a></p>
+  </div>
+
+
+  <!-- ══════════════════════════════ -->
+  <!-- ⑤ QUICK HITS                  -->
+  <!-- ══════════════════════════════ -->
+  <div class="section-rule"></div>
+  <div class="section-label">⑤ Quick Hits</div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-number">01</div>
+      <strong>Black Friday Is in Two Weeks — Stop Waiting</strong>
+      <p>Rodney Williams had his Black Friday offer built and ready by Monday morning. Althea is pushing a $27 bundle promo in the meantime. Tequila Michelle is formulating hers now. The window is real and it closes fast. Build the offer, set the funnel, write the follow-up campaign. Rodney&#x27;s framing is worth stealing: nurture campaigns turn one-time buyers into two or three purchases. That&#x27;s how you get to profit.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-number">02</div>
+      <strong>Your DUNS Number Is Probably Already There — Don&#x27;t Pay for It</strong>
+      <p>Anthony flagged this mid-week: if your business entity has been around for a while, your DUNS number likely already exists in the D&amp;B system. Go to dunsnumberlookup.dnb.com, search, and verify. Watch out for the upsell buttons that look like required steps — you do not need to purchase anything to get the number. Free business credit infrastructure. Go get it.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-number">03</div>
+      <strong>Price Your Offer Before You Launch It, Not After</strong>
+      <p>Althea Cooper had a hard moment this week — she realized after going live with her subscription pricing that she underpriced it and will be in the red. Her fix: build an upsell to cover the gap without breaking the promise to current subscribers. The lesson for everyone: run your cost reconciliation before you publish the price, not the night before Black Friday. Know your numbers.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-number">04</div>
+      <strong>Big Bot Is Now in the Group — Daily Tips at 10 AM ET</strong>
+      <p>Big Steele deployed Big Bot into the chat Thursday — a dedicated AI sidekick that drops one practical, buildable tip every weekday at 10 AM ET. Each tip comes with a prompt to copy, steps to follow, and troubleshooting guidance. Big Bot doesn&#x27;t answer messages — it just delivers. When Anthony asked how many bots Big Steele has, the answer was: &#x27;Botfather has told me I can&#x27;t make any more bots.&#x27; Make of that what you will.</p>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- ⑥ MEMBER SPOTLIGHT — delete cards you don't have content for. -->
+  <!-- Section auto-hides if all cards are removed.                  -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div data-optional-section="members">
+  <div class="section-rule"></div>
+  <div class="section-label">⑥ Member Spotlight</div>
+  <!--
+    CARD GUIDE:
+    New member?         → orange accent bar
+    Building something? → Name the project. Keep it hype.
+    Not building yet?   → Encouraging note. Recognition, not pressure.
+    Mix freely. Delete any cards you don't have real content for.
+  -->
+  <div class="member-grid" data-content-container>
+    <div class="member-card" data-content-item>
+      <div class="member-card-accent "></div>
+      <div class="member-card-body">
+        <div class="member-name">Carrien</div>
+        <div class="member-handle">Production studio builder</div>
+        <p>Carrien built an entire AI production studio from scratch just to see if she could — then used it to produce a full book trailer as her first creation. The group gave it 12 reactions and Althea called her &#x27;definitely a storyteller.&#x27; That&#x27;s not a beginner move. That&#x27;s someone who built the infrastructure and then immediately proved what it could do.</p>
+      </div>
+    </div>
+    <div class="member-card" data-content-item>
+      <div class="member-card-accent "></div>
+      <div class="member-card-body">
+        <div class="member-name">Tequila Michelle</div>
+        <div class="member-handle">TequilaMichelle</div>
+        <p>Tequila Michelle came into this week dealing with real life — she was let go from her job after getting sick — and still showed up, still presented at the co-build, still pushed through the confusion around her admin portal, and by Saturday had a working multi-tenant platform with a real admin sign-in. When someone outside the group priced what she built at $10,000, she almost didn&#x27;t believe it. Believe it.</p>
+      </div>
+    </div>
+    <div class="member-card" data-content-item>
+      <div class="member-card-accent orange"></div>
+      <div class="member-card-body">
+        <div class="member-name">Makeisha</div>
+        <div class="member-handle">Iammakeisha · New Member 🎉</div>
+        <p>Makeisha Williams-Thompson joined this week and within hours was in a one-on-one co-build session, got her first technical feedback, picked up &#x27;Wealthcome&#x27; as her own, and had the whole group hype. She walked in ready to work. That&#x27;s exactly the energy that fits here.</p>
+      </div>
+    </div>
+  </div>
+  </div><!-- /section-members -->
+
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- ⑦ WINS THIS WEEK — delete wins you don't have content for. -->
+  <!-- Section auto-hides if all wins are removed.               -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div data-optional-section="wins">
+  <div class="section-rule"></div>
+  <div class="section-label">⑦ Wins This Week</div>
+  <div class="wins-list" data-content-container>
+    <div class="win-item" data-content-item>
+      <div class="win-emoji">🏆</div>
+      <div>
+        <span class="win-tag milestone">Number One</span>
+        <span class="win-title">HotRod P — Hit #1 This Week</span>
+        <p>Last week it was top 10. This week it&#x27;s number one. HotRod P said it best after letting it sink in: &#x27;All of that hard work, the late nights building, the testing, the rewrites. A lot of what got me here I learned in this group.&#x27; God is amazing and so is the work. Showtime.</p>
+      </div>
+    </div>
+    <div class="win-item" data-content-item>
+      <div class="win-emoji">💰</div>
+      <div>
+        <span class="win-tag revenue">Sales</span>
+        <span class="win-title">Rodney Williams — Digital Product Sales Climbing</span>
+        <p>Rodney woke up Monday to his biggest digital product sales yet, all from one person. By Wednesday he was already reinvesting profits to raise his ad budget. Two weeks of running ads, spending $845, recovering $461, and tightening the system week by week. He&#x27;s not at profit yet — and he&#x27;s not scared of that. Nurture campaigns are the plan.</p>
+      </div>
+    </div>
+    <div class="win-item" data-content-item>
+      <div class="win-emoji">🤖</div>
+      <div>
+        <span class="win-tag client">Client Result</span>
+        <span class="win-title">J Hackett — Sponsorship Agent Generated $22K for Client</span>
+        <p>J Hackett built an AI agent that finds sponsorships for programs. This week her client reported the agent generated $22,000 for them — and they didn&#x27;t have to do anything themselves. That is the whole pitch for AI agents in one real-world result.</p>
+      </div>
+    </div>
+    <div class="win-item" data-content-item>
+      <div class="win-emoji">🛒</div>
+      <div>
+        <span class="win-tag launch">Product Launch</span>
+        <span class="win-title">Althea Cooper — Legacy Storyteller Kit Live and Getting Traction</span>
+        <p>Althea&#x27;s Legacy Storyteller Kit is live at wisdomtalks.solutions, she&#x27;s already connected with an in-home care nurse as a potential client, and Andrea G. Markum immediately started opening doors to hospice care and Death Doula networks. She&#x27;s also got a Black Friday bundle coming. The pipeline is real.</p>
+      </div>
+    </div>
+    <div class="win-item" data-content-item>
+      <div class="win-emoji">⚙️</div>
+      <div>
+        <span class="win-tag build">Build Win</span>
+        <span class="win-title">Althea Cooper — Underpricing Problem Solved with an Upsell</span>
+        <p>Althea caught her own pricing mistake, admitted it in the group, got the feedback she needed, and by Saturday morning had an upsell strategy in progress with Chat Works. That&#x27;s the move — catch it, fix it, keep going.</p>
+      </div>
+    </div>
+  </div>
+  </div><!-- /section-wins -->
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div>
+      <span class="footer-brand">Junk Mail</span>
+      <div class="footer-sub">
+        AI Junkies Weekly · Inner Circle Edition<br/>
+        Curated by Derrick Harper
+      </div>
+    </div>
+    <div class="footer-right">
+      Issue #032 · Nov 8–14, 2026<br/>
+      For AI Junkies members only<br/>
+      Not for public distribution
+    </div>
+  </footer>
+
+</div>
+
+  <script>
+    // Auto-hide optional sections (Member Spotlight + Wins) if they have no content cards
+    document.querySelectorAll('[data-optional-section]').forEach(function(section) {
+      var container = section.querySelector('[data-content-container]');
+      if (!container) return;
+      var items = container.querySelectorAll('[data-content-item]');
+      if (items.length === 0) {
+        section.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
