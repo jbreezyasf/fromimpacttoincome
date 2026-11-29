@@ -1,6 +1,8 @@
 name: Newsletter Weekly Ensure
 
 # Safety net for the weekly Junk Mail issue.
+# (2026-11-29: touched to trigger a run — Railway missed Issue #034 and the
+# scheduled runs were firing hours late.)
 #
 # Railway (client/newsletter-cron/railway.toml) is the primary runner and fires
 # at 14:00 UTC / 9:00 AM CT every Sunday. This workflow runs twice daily and
