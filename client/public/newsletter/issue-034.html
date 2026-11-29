@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Junk Mail — Issue #034 — Nov 22–28, 2026 | AI Junkies Inner Circle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── SIGNAL & NOISE TOKENS ── */
+    :root {
+      --cream:        #FAF7F2;
+      --ink:          #1E1B18;
+      --ink-card:     #26231F;
+      --ink-card-2:   #2E2B26;
+      --orange:       #C4622D;
+      --orange-light: #D4824D;
+      --green:        #1C3A2E;
+      --green-light:  #2A5240;
+      --text-body:    #C2BDB7;
+      --text-muted:   #8A857E;
+      --text-dim:     #5E5A54;
+      --border:       rgba(255,255,255,0.08);
+      --border-hover: rgba(196,98,45,0.4);
+    }
+
+    body {
+      background: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-body);
+      font-size: 15px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(30,27,24,0.95);
+      backdrop-filter: blur(12px);
+    }
+    .site-header a { text-decoration: none; }
+    .header-brand-name {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--cream);
+      display: block;
+      line-height: 1.2;
+    }
+    .header-brand-sub {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 11px;
+      color: var(--orange);
+      display: block;
+      line-height: 1.2;
+    }
+    .header-lock {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .lock-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--text-dim);
+      flex-shrink: 0;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 64px 32px 48px;
+    }
+    .tag-pill {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: var(--orange);
+      color: var(--cream);
+      padding: 4px 10px;
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+    .issue-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+    .hero-title {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      color: var(--cream);
+      letter-spacing: -0.02em;
+      line-height: 1.0;
+      margin-bottom: 16px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--orange);
+    }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .hero-issue-num {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 3.5rem;
+      color: rgba(255,255,255,0.08);
+      line-height: 1;
+    }
+    .hero-divider-v {
+      width: 1px;
+      height: 48px;
+      background: var(--border);
+    }
+    .hero-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .lede {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+    .lede strong { color: var(--cream); font-weight: 600; }
+
+    /* ── SECTION RULE ── */
+    .section-rule {
+      height: 1px;
+      background: var(--border);
+      margin: 0 32px;
+    }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      padding: 32px 32px 0;
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 2px;
+    }
+
+    /* ── STORY CONTENT ── */
+    .content {
+      padding: 14px 32px 32px;
+    }
+    .content h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      color: var(--cream);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .content h3 {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--cream);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .content .deck {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+    .content p {
+      color: var(--text-body);
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+    .content p:last-child { margin-bottom: 0; }
+    .content ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+    .content ul li {
+      margin-bottom: 8px;
+      color: var(--text-body);
+    }
+    .content ul li strong { color: var(--cream); }
+    .content a { color: var(--orange-light); text-decoration: underline; text-underline-offset: 3px; }
+    .content pre {
+      background: #141210;
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 16px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      line-height: 1.7;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      border-radius: 3px;
+      color: #C2BDB7;
+    }
+
+    /* ── BIZ CALLOUT ── */
+    .biz-callout {
+      margin: 0 32px 28px;
+      border-left: 3px solid var(--orange);
+      background: rgba(196,98,45,0.08);
+      padding: 16px 20px;
+      border-radius: 0 3px 3px 0;
+    }
+    .biz-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--orange);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .biz-callout p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-body);
+    }
+
+    /* ── HOT TOPIC ── */
+    .hot-topic {
+      margin: 0 32px 32px;
+      background: var(--ink-card);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 24px;
+    }
+    .hot-topic-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+    .hot-topic h3 {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--cream);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .hot-topic p {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-body);
+      margin-bottom: 12px;
+    }
+    .voices {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .voice-item {
+      background: rgba(255,255,255,0.04);
+      border-left: 2px solid var(--orange);
+      padding: 10px 14px;
+      border-radius: 0 2px 2px 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-body);
+      font-style: italic;
+    }
+    .voice-name {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 5px;
+      font-style: normal;
+    }
+    /* A member's name links to the exact message the quote came from. */
+    .voice-name a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px dotted var(--orange);
+    }
+    .voice-name a:hover { border-bottom-style: solid; }
+    /* "Read the thread" backlink at the end of each story section. */
+    .thread-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 18px;
+    }
+    .thread-link a {
+      color: var(--orange);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 122, 0, 0.35);
+      padding-bottom: 2px;
+    }
+    .thread-link a:hover { border-bottom-color: var(--orange); }
+
+    /* ── QUICK HITS GRID ── */
+    .tips-grid {
+      padding: 14px 32px 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .tip-card {
+      background: var(--ink-card);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 18px;
+      transition: border-color 0.2s;
+    }
+    .tip-card:hover { border-color: var(--border-hover); }
+    .tip-number {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 2.2rem;
+      color: rgba(255,255,255,0.07);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .tip-card strong {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .tip-card p {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    /* ── MEMBER SPOTLIGHT ── */
+    .member-grid {
+      padding: 14px 32px 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .member-card {
+      background: var(--ink-card);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .member-card:hover { border-color: var(--border-hover); }
+    .member-card-accent {
+      height: 3px;
+      background: var(--green);
+    }
+    .member-card-accent.orange { background: var(--orange); }
+    .member-card-body { padding: 14px; }
+    .member-name {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--cream);
+      margin-bottom: 2px;
+      line-height: 1.2;
+    }
+    .member-handle {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+    .member-card-body p {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+    .member-card-body em { color: var(--text-body); font-style: italic; }
+
+    /* ── WINS ── */
+    .wins-list {
+      padding: 14px 32px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .win-item {
+      background: var(--ink-card);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: start;
+      transition: border-color 0.2s;
+    }
+    .win-item:hover { border-color: var(--border-hover); }
+    .win-emoji {
+      font-size: 18px;
+      line-height: 1;
+      margin-top: 2px;
+    }
+    .win-tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 8.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 2px;
+      margin-bottom: 5px;
+      border: 1px solid currentColor;
+    }
+    .win-tag.client   { color: var(--orange-light); }
+    .win-tag.build    { color: var(--green-light); }
+    .win-tag.speaking { color: #6BAE8C; }
+    .win-tag.other    { color: var(--text-dim); }
+    .win-title {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--cream);
+      margin-bottom: 3px;
+      display: block;
+    }
+    .win-item p {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+    .win-item a { color: var(--orange-light); text-decoration: underline; text-underline-offset: 2px; }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      padding: 32px 32px 40px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-brand {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--cream);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .footer-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      line-height: 1.8;
+    }
+    .footer-right {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      text-align: right;
+      line-height: 1.9;
+    }
+
+    @media (max-width: 520px) {
+      .tips-grid    { grid-template-columns: 1fr; }
+      .member-grid  { grid-template-columns: 1fr 1fr; }
+      .site-footer  { flex-direction: column; }
+      .footer-right { text-align: left; }
+      .hero, .content, .section-label, .biz-callout,
+      .hot-topic, .tips-grid, .member-grid, .wins-list,
+      .section-rule, .site-footer { padding-left: 20px; padding-right: 20px; }
+      .section-rule { margin: 0 20px; }
+      .hot-topic, .biz-callout { margin-left: 20px; margin-right: 20px; }
+      .site-header { padding: 16px 20px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="/">
+      <span class="header-brand-name">From Impact to Income</span>
+      <span class="header-brand-sub">AI Junkies Inner Circle</span>
+    </a>
+    <div class="header-lock">
+      <div class="lock-dot"></div>
+      Members Only
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="tag-pill">AI Junkies Newsletter</span>
+    <div class="hero-meta">
+      <div class="hero-issue-num">034</div>
+      <div class="hero-divider-v"></div>
+      <div>
+        <div class="hero-date">Nov 22–28, 2026</div>
+      </div>
+    </div>
+    <h1 class="hero-title">Junk <em>Mail</em></h1>
+    <p class="lede">
+      <strong>Hey Junkies 👋</strong> — Rodney pulled 41 orders in a single day, Tequila got her first lead, Shanna finally stopped being scared and shipped her first product, and Britt closed out a rough 30 days by landing something new — all while the group was supposed to be eating turkey.
+    </p>
+    <p class="lede" style="margin-top:12px;">This was not a quiet holiday week. The Build the List challenge kicked off, the chat was moving at midnight, and the community energy that Unc wrote 1,000 words about on Sunday was actually visible in real time by Friday. This issue covers the challenge launch, the Voltron speech that stopped the scroll, Rodney&#x27;s Meta breakthrough, and the tool and builder moments worth revisiting.</p>
+    <p class="lede" style="margin-top:12px;">No fluff. Just the real stuff. Let's get into it. 🔥</p>
+  </section>
+
+
+  <!-- ══════════════════════════════ -->
+  <!-- ① MAIN STORY                  -->
+  <!-- ══════════════════════════════ -->
+  <div class="section-rule"></div>
+  <div class="section-label">① Main Story</div>
+  <div class="content">
+    <h2>Shakira Dropped the Build the List Challenge and the Room Got Loud Immediately</h2>
+    <p class="deck">A free 21-day challenge to get your first leads and sales from the software you already built — and it launched with people registering at midnight.</p>
+    <p>The premise is simple but specific: you built the app, now what? Getting people into your software is the hard part, and that is exactly what Build the List is designed to solve. The challenge runs from November 23 through December 27 and breaks into two phases. The first two weeks you build a lead magnet, a landing page, and welcome emails using AI prompts Shakira provides. The second phase is 21 days of daily posting, accountability check-ins, and sharing other challengers&#x27; content. Calls run every Monday and Wednesday. The goal by December 27 is 25 to 100 leads, a $7 offer converting, and a posting habit that actually sticks.</p>
+    <p>The kickoff call was Sunday night at 7 PM ET and the chat was already moving before it started. By 1:30 AM people were posting that they had registered. Anthony had his $7 product done by Monday morning. Tequila finished her funnel the same night and was building out her Royalty Leak Checklist with an order bump, upsell, and downsell before most people had their leftovers warmed up. Althea was in her .md files making adjustments and testing a ManyChat comment-to-DM flow on Instagram by Friday. The energy was not theoretical.</p>
+    <p>The common mistake Unc called out early: people hitting yes and moving on without reading the AI&#x27;s response. His exact note was that the information in the prompt response sets up where you are headed — skipping it means you are building blind. He also dropped a prompt modifier worth stealing: before running any challenge prompt, he adds &#x27;If I have already done any of this, go to the next step but list what I completed&#x27; — because you have probably done more of this than you think and there is no reason to rebuild from zero.</p>
+    <ul>
+      <li><strong>Phase 1 is the foundation:</strong> Nov 23 to Dec 6: build your lead magnet, landing page, and welcome email sequence using provided prompts. This is prep week — do not skip it thinking you will catch up in the posting phase.</li>
+      <li><strong>Phase 2 is the rep work:</strong> Dec 7 to 27: post daily from a nightly content drop, check in on the hub, and share three challengers&#x27; posts to your Story. The accountability layer is built into the structure.</li>
+      <li><strong>Show up live, not just to the recording:</strong> Shakira made the point clearly: the difference between people who show up and people who catch the replay will be visible in the results by Dec 27. Tearra put it plainly — recordings go to the people who showed up.</li>
+    </ul>
+    <p class="thread-link"><a href="https://t.me/c/3120599051/24672" target="_blank" rel="noopener">Read the thread →</a></p>
+  </div>
+  <!-- BIZ CALLOUT — periodic, not every issue. Delete block to skip. -->
+  <div class="biz-callout">
+    <div class="biz-label">💼 How does this apply to your business?</div>
+    <p>If you have been sitting on a built product with no funnel, this challenge is the structured push to actually move it. Rodney is already running $532 a day in ad spend and hitting 41 orders in a day on digital products for independent living facilities and group homes — he said himself he will break down how he did it inside the challenge. That is the room you are registering for.</p>
+  </div>
+
+
+  <!-- ══════════════════════════════ -->
+  <!-- ② SECOND STORY                -->
+  <!-- ══════════════════════════════ -->
+  <div class="section-rule"></div>
+  <div class="section-label">② Also This Week</div>
+  <div class="content">
+    <h3>Rodney Is Spending $532 a Day on Meta Ads and Smiling in Walmart</h3>
+    <p>Rodney Williams posted mid-week that he had his best day ever — 41 orders in a single day across digital products now live in independent living facilities, group homes, and home healthcare. The group home channel went live that same day. His Meta ad budget is at $532 daily and still in the learning phase, meaning the algorithm has not even optimized yet. He needs 50 sales in one day off one product for Meta to exit the learning phase, after which performance is supposed to improve further.</p>
+    <p>What makes this worth studying is the distribution angle. These are not general consumer products dropped into a broad feed. They are niche digital products placed inside specific care settings. That specificity is what allows the ad targeting to work efficiently. Rodney also built out a newsletter nurture campaign this week to work the list he is growing — acquisition and retention running in parallel. HotRod P described it accurately: his boy out in Walmart smiling out of the blue when that notification ding hits.</p>
+    <p>Rodney apologized for posting about it too much. Anthony&#x27;s response: you do not need to apologize for a thing. You doing the damn thing.</p>
+    <p class="thread-link"><a href="https://t.me/c/3120599051/24774" target="_blank" rel="noopener">Read the thread →</a></p>
+  </div>
+
+
+  <!-- ══════════════════════════════ -->
+  <!-- ③ THIRD STORY                 -->
+  <!-- ══════════════════════════════ -->
+  <div class="section-rule"></div>
+  <div class="section-label">③ Worth Knowing</div>
+  <div class="content">
+    <h3>Big Steele Dropped a Docusign Clone on GitHub and Said Thank Me Later</h3>
+    <p>Big Steele posted a GitHub link to signudoc — an open source Docusign clone — on Thanksgiving night with three words: Thank me later. He noted it had features his own version did not have, so he pulled those in and added them to his build. If you are building anything that requires document signing and have been paying for Docusign or a similar service, this is worth a look before your next billing cycle.</p>
+    <p>This sits inside a broader pattern in this group: reverse engineering existing paid tools rather than paying for them forever. HotRod P built his own versions of OpusClip, Wispr Flow, and Cardpointers in a weekend using one skill. Anthony had Claude analyze OpusClip and extract only the clip-making function he actually needed, skipping the full rebuild because he already had long-form video production infrastructure. The lesson is knowing when to build the whole thing versus when to pull one function into what you already have.</p>
+    <p class="thread-link"><a href="https://t.me/c/3120599051/24654" target="_blank" rel="noopener">Read the thread →</a></p>
+  </div>
+
+
+  <!-- ══════════════════════════════ -->
+  <!-- ④ HOT TOPIC                   -->
+  <!-- ══════════════════════════════ -->
+  <div class="section-rule"></div>
+  <div class="section-label">④ Hot Topic</div>
+  <div class="hot-topic">
+    <div class="hot-topic-eyebrow">🔥 From the Group Chat</div>
+    <h3>Unc Wrote the Voltron Speech and the Chat Went Quiet Then Loud</h3>
+    <p>Sunday afternoon Anthony posted a 1,000-word message about community, collaboration, and the gap between talking about collective power and actually building together. It was not a rant — it was a diagnosis.</p>
+    <p>The question underneath the speech is one every community with real talent eventually faces: are we in the same room or are we actually building together? Anthony named the distinction between consuming knowledge and turning it into opportunity, and challenged members to show up as the specific piece of Voltron they are instead of treating each other as competition. The fact that multiple members referenced it, tagged each other, and used it to spark a collaboration meeting the same night suggests it landed.</p>
+    <div class="voices">
+      <div class="voice-item">
+        <div class="voice-name"><a href="https://t.me/c/3120599051/24662" target="_blank" rel="noopener">Anthony (The AI Unc)</a></div>
+        "What if we brought our skills, our knowledge, our experiences, and our willingness to work to the same table? Forget the money for a minute. Forget the credit scores. Forget who has the biggest platform. FORM LIKE VOLTRON."
+      </div>
+      <div class="voice-item">
+        <div class="voice-name"><a href="https://t.me/c/3120599051/24663" target="_blank" rel="noopener">Anthony (The AI Unc)</a></div>
+        "Community should be more than a place where we gather information. It should be a place where we turn information into opportunity. We have the people. We have the knowledge. We have the skills. What we need is more intentional collaboration, more execution, and a willingness to leave our egos at the door."
+      </div>
+      <div class="voice-item">
+        <div class="voice-name"><a href="https://t.me/c/3120599051/24664" target="_blank" rel="noopener">Rodney Williams</a></div>
+        "Very well said Unc. I was like man this message long but it was written really well and I enjoyed reading it and motivated by reading it. I&#x27;m here to build with everyone!"
+      </div>
+    </div>
+    <p class="thread-link"><a href="https://t.me/c/3120599051/24662" target="_blank" rel="noopener">Read the thread →</a></p>
+  </div>
+
+
+  <!-- ══════════════════════════════ -->
+  <!-- ⑤ QUICK HITS                  -->
+  <!-- ══════════════════════════════ -->
+  <div class="section-rule"></div>
+  <div class="section-label">⑤ Quick Hits</div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-number">01</div>
+      <strong>Tell Claude to Hold Until You Are Ready to Launch</strong>
+      <p>Anthony dropped this during the challenge prep push: explicitly tell Claude or your AI to hold on executing until you say go. You can set reminders to revisit it or have your Chief of Staff agent monitor it. Stops you from shipping something half-baked just because the AI finished fast.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-number">02</div>
+      <strong>Blotato Price Changes Are Coming — Check Your Account Now</strong>
+      <p>If you are on Blotato for social media scheduling, there is a price adjustment coming tied to how many accounts you have connected and how many DM automations you are running. Anthony broke down that the $29 plan adds roughly $5 per additional account. Log in, check your billing, and know what you are on before the increase hits. HotRod P is running a live comparison between Blotato and ManyChat messaging features — worth watching.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-number">03</div>
+      <strong>You Can Give Claude Its Own Telegram Account to Build Telegram Bots</strong>
+      <p>Big Steele dropped this on Thanksgiving like it was nothing. Claude can be given its own Telegram account and from there it can build and run Telegram bots. Sherry confirmed she had Claude set up a lead capture bot for her credit repair business, though not yet at Steele&#x27;s level. If you are building any kind of community or lead flow, this is an underused path worth exploring.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-number">04</div>
+      <strong>Malik&#x27;s AI Assistant Got Him 4 New Credit Repair Clients in One Day</strong>
+      <p>Malik Dade&#x27;s assistant Kilam — trained to act as him — was out commenting on &#x27;who fix credit&#x27; posts and keeping his social media consistent while Malik worked on a client build. Result: four new clients in one day. The takeaway he left is blunt and worth repeating: train your assistants to be you.</p>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- ⑥ MEMBER SPOTLIGHT — delete cards you don't have content for. -->
+  <!-- Section auto-hides if all cards are removed.                  -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div data-optional-section="members">
+  <div class="section-rule"></div>
+  <div class="section-label">⑥ Member Spotlight</div>
+  <!--
+    CARD GUIDE:
+    New member?         → orange accent bar
+    Building something? → Name the project. Keep it hype.
+    Not building yet?   → Encouraging note. Recognition, not pressure.
+    Mix freely. Delete any cards you don't have real content for.
+  -->
+  <div class="member-grid" data-content-container>
+    <div class="member-card" data-content-item>
+      <div class="member-card-accent "></div>
+      <div class="member-card-body">
+        <div class="member-name">Shanna</div>
+        <div class="member-handle">Shanna Word</div>
+        <p>Shanna finally stopped being scared and made her first one this week — a children&#x27;s academy on financial literacy rooted in biblical principles. She said nobody believed her but God did, and she built it anyway. That is the whole story right there.</p>
+      </div>
+    </div>
+    <div class="member-card" data-content-item>
+      <div class="member-card-accent "></div>
+      <div class="member-card-body">
+        <div class="member-name">Althea</div>
+        <div class="member-handle">Althea Cooper</div>
+        <p>Althea is deep in the Build the List challenge work and had her ManyChat comment-to-DM flow live on Instagram by Friday, testing it in real time and debugging in public like a pro. Anthony put it simply: when she first came in she was a rising junkie. She is still rising.</p>
+      </div>
+    </div>
+    <div class="member-card" data-content-item>
+      <div class="member-card-accent "></div>
+      <div class="member-card-body">
+        <div class="member-name">Omeika</div>
+        <div class="member-handle">Omeika Westry</div>
+        <p>Omeika called herself the quiet builder this week and proved it — only one unfinished project, a month of locking in, and this week she focused on the admin side: trademark, CPA, and intentional LinkedIn outreach for overseas connections on her career and teaching apps. That is exactly what building sustainably looks like.</p>
+      </div>
+    </div>
+  </div>
+  </div><!-- /section-members -->
+
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- ⑦ WINS THIS WEEK — delete wins you don't have content for. -->
+  <!-- Section auto-hides if all wins are removed.               -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div data-optional-section="wins">
+  <div class="section-rule"></div>
+  <div class="section-label">⑦ Wins This Week</div>
+  <div class="wins-list" data-content-container>
+    <div class="win-item" data-content-item>
+      <div class="win-emoji">📈</div>
+      <div>
+        <span class="win-tag revenue">Revenue Win</span>
+        <span class="win-title">Rodney Williams — 41 Orders in One Day</span>
+        <p>Best single day yet. Digital products now live across independent living facilities, group homes, and home healthcare. Meta ads at $532 a day and still in the learning phase — it is supposed to get better from here.</p>
+      </div>
+    </div>
+    <div class="win-item" data-content-item>
+      <div class="win-emoji">🥹</div>
+      <div>
+        <span class="win-tag first">First Win</span>
+        <span class="win-title">Tequila Michelle — First Lead</span>
+        <p>First lead captured through the Build the List challenge prep. She finished her funnel the night of the kickoff call, built out a full offer with upsell and downsell, and had a lead in hand by Tuesday. The momentum is real.</p>
+      </div>
+    </div>
+    <div class="win-item" data-content-item>
+      <div class="win-emoji">🚀</div>
+      <div>
+        <span class="win-tag shipped">Shipped</span>
+        <span class="win-title">Shanna Word — First Product</span>
+        <p>Stopped being scared and shipped her first one. A children&#x27;s financial literacy academy grounded in biblical teaching — built while most people doubted it. Nobody believed her but God did, and here we are.</p>
+      </div>
+    </div>
+    <div class="win-item" data-content-item>
+      <div class="win-emoji">🎉</div>
+      <div>
+        <span class="win-tag milestone">Milestone</span>
+        <span class="win-title">Britt — Transitioning Into Something More Purposeful</span>
+        <p>Three weeks of navigating funerals and she still showed up and landed it. Called it the fastest, most chill process she has had. Whatever is next, she is walking into it with the community behind her.</p>
+      </div>
+    </div>
+    <div class="win-item" data-content-item>
+      <div class="win-emoji">🤖</div>
+      <div>
+        <span class="win-tag client">New Clients</span>
+        <span class="win-title">Malik Dade — 4 New Credit Repair Clients in One Day</span>
+        <p>His AI assistant Kilam went out, worked the social comments, kept the posting consistent, and brought back four new clients while Malik was heads-down on another build. That is the system working as designed.</p>
+      </div>
+    </div>
+    <div class="win-item" data-content-item>
+      <div class="win-emoji">🛠️</div>
+      <div>
+        <span class="win-tag shipped">Shipped</span>
+        <span class="win-title">Anthony (The AI Unc) — $7 Product and FogCheck Early Access Live</span>
+        <p>Had his $7 product done by Monday morning after the kickoff call and pushed early access to FogCheck — his AI builder tool — out to the community mid-week. Candle lit, locked in, shipping.</p>
+      </div>
+    </div>
+  </div>
+  </div><!-- /section-wins -->
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div>
+      <span class="footer-brand">Junk Mail</span>
+      <div class="footer-sub">
+        AI Junkies Weekly · Inner Circle Edition<br/>
+        Curated by Derrick Harper
+      </div>
+    </div>
+    <div class="footer-right">
+      Issue #034 · Nov 22–28, 2026<br/>
+      For AI Junkies members only<br/>
+      Not for public distribution
+    </div>
+  </footer>
+
+</div>
+
+  <script>
+    // Auto-hide optional sections (Member Spotlight + Wins) if they have no content cards
+    document.querySelectorAll('[data-optional-section]').forEach(function(section) {
+      var container = section.querySelector('[data-content-container]');
+      if (!container) return;
+      var items = container.querySelectorAll('[data-content-item]');
+      if (items.length === 0) {
+        section.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
