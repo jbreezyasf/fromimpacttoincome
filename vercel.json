@@ -2,8 +2,11 @@
   "buildCommand": "vite build",
   "outputDirectory": "dist/public",
   "framework": "vite",
+  "crons": [
+    { "path": "/api/trigger-newsletter", "schedule": "0 14 * * 0" }
+  ],
   "rewrites": [
     { "source": "/newsletter/(.*)", "destination": "/newsletter/$1" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }

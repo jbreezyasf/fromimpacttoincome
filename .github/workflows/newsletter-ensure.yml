@@ -1,18 +1,20 @@
 name: Newsletter Weekly Ensure
 
-# Safety net for the weekly Junk Mail issue.
-# (2026-11-29: touched to trigger a run — Railway missed Issue #034 and the
-# scheduled runs were firing hours late.)
+# Runs the weekly Junk Mail issue.
 #
-# Railway (client/newsletter-cron/railway.toml) is the primary runner and fires
-# at 14:00 UTC / 9:00 AM CT every Sunday. This workflow runs twice daily and
-# does three things:
+# On-time start: a Vercel Cron (vercel.json -> /api/trigger-newsletter) fires at
+# 14:00 UTC every Sunday (8 AM CT in winter, 9 AM CT in summer) and starts this
+# workflow through workflow_dispatch. That replaced Railway, whose runs kept
+# generating the issue and then failing the GitHub commit.
+#
+# Safety net: the schedule below still runs twice daily, so a missed Sunday
+# trigger is picked up by the next scheduled run. It does three things:
 #
 #   1. Wakes the Supabase project if it has auto-paused (free-tier projects
 #      pause after ~7 days idle), waiting until it reports ACTIVE_HEALTHY.
-#   2. Checks whether Railway actually produced this week's issue — both the
+#   2. Checks whether this week's issue already exists — both the
 #      newsletter_issues row AND the committed static HTML. If either is
-#      missing, it reruns the same Python pipeline Railway uses.
+#      missing, it runs the Python pipeline (scrape Telegram, generate, publish).
 #   3. Pings the Vercel deploy hook so the site rebuilds regardless.
 #
 # It is deliberately idempotent: when the week's issue already exists, the run
